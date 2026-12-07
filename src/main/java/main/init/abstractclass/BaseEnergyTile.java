@@ -23,9 +23,13 @@ public abstract class BaseEnergyTile extends TileEntity implements IEnergyTile {
     protected final CustomEnergyStorage  energyStorage;
     protected final LazyOptional<IEnergyStorage> energyCapability;
 
-    // capacity - max energy
-    // maxReceive - how much energy can the block absorb from the outside(from wires)
-    // maxExtract - max energy output per tick
+    /**
+     *
+     * @param tileEntityType
+     * @param capacity    max energy
+     * @param maxReceive  how much energy can the block absorb from the outside(from wires)
+     * @param maxExtract  max energy output per tick
+     */
     public BaseEnergyTile(TileEntityType<?> tileEntityType, int capacity, int maxReceive, int maxExtract) {
         super(tileEntityType);
         this.energyStorage = new CustomEnergyStorage(capacity, maxReceive, maxExtract);
