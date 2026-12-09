@@ -17,6 +17,8 @@ import net.minecraftforge.fml.network.NetworkHooks;
 
 public class RottenEggEntity extends ProjectileItemEntity {
 
+    private static final float VILLAGER_FATHAL = 1000.0f;
+
     public RottenEggEntity(EntityType<? extends RottenEggEntity> type, World world) {
         super(type, world);
     }
@@ -39,15 +41,13 @@ public class RottenEggEntity extends ProjectileItemEntity {
     protected void onHitEntity(EntityRayTraceResult result) {
         super.onHitEntity(result);
 
-        if (result.getEntity() instanceof VillagerEntity) {
-            result.getEntity().hurt(DamageSource.MAGIC, Float.MAX_VALUE);
-        } else if (result.getEntity() instanceof LivingEntity) {
-            result.getEntity().hurt(DamageSource.MAGIC, 0.0f);
+        if (!level.isClientSide) {
+            if (result.getEntity() instanceof VillagerEntity) {
+                result.getEntity().hurt(DamageSource.MAGIC, VILLAGER_FATHAL);
+            } else if (result.getEntity() instanceof LivingEntity) {
+                result.getEntity().hurt(DamageSource.MAGIC, 0.0f);
+            }
         }
-        result.getEntity().push(
-                this.getDeltaMovement().x * 0.4, 0.4,
-                this.getDeltaMovement().z * 0.4
-        );
     }
 
     @Override
