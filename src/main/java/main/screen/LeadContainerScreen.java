@@ -31,7 +31,7 @@ public class LeadContainerScreen extends ContainerScreen<LeadContainer> {
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
         this.minecraft.getTextureManager().bind(GUI_TEXTURE);
 
-        int edgeX = (this.width - this.imageHeight) / 2;
+        int edgeX = (this.width - this.imageWidth) / 2;
         int edgeY = (this.height - this.imageHeight) / 2;
 
         this.blit(matrixStack, edgeX, edgeY, 0, 0, this.imageWidth, this.imageHeight);
