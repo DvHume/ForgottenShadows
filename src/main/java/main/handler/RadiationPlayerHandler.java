@@ -31,7 +31,7 @@ public class RadiationPlayerHandler {
             float startThreshold = fatalDose * 0.25F;
 
             if (currentDose >= startThreshold) {
-                float progress = (currentDose - startThreshold) / (fatalDose - StartThreshold);
+                float progress = (currentDose - startThreshold) / (fatalDose - startThreshold);
                 int targetAmplifier = (int)(progress * 4.0F);
                 // Ограничивает максимальный уровень тошноты, до 3 ур
                 targetAmplifier = Math.min(3, Math.max(0, targetAmplifier));
