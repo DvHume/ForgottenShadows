@@ -28,8 +28,11 @@ public class RadiationPlayerHandler {
             float fatalDose = ModConfig.FATAL_RADIATION_DOSE.get().floatValue();
             fatalDose = Math.max(0.5F, Math.min(50.0F, fatalDose));
 
-            if (currentDose >= 1.0F) {
-                int targetAmplifier = (int) Math.floor(currentDose) - 1;
+            float startThreshold = fatalDose * 0.25F;
+
+            if (currentDose >= startThreshold) {
+                float progress = (currentDose - startThreshold) / (fatalDose - StartThreshold);
+                int targetAmplifier = (int)(progress * 4.0F);
                 // Ограничивает максимальный уровень тошноты, до 3 ур
                 targetAmplifier = Math.min(3, Math.max(0, targetAmplifier));
 
