@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "main.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "frs.refmap.json",
+  "mixins": [
+    "GoodRestExhaustionMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
