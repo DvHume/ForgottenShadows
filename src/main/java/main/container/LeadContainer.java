@@ -46,7 +46,7 @@ public class LeadContainer extends Container {
             }
         }
 
-        this.addSlot(new SlotItemHandler(handler, 9, 134, 35) {
+        this.addSlot(new SlotItemHandler(handler, 9, 134, 38) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 // В этот слот можно класть только банки с раствором
