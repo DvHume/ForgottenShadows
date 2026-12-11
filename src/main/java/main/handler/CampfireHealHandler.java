@@ -74,7 +74,7 @@ public class CampfireHealHandler {
             if (!player.hasEffect(ModEffects.GOOD_REST.get())) {
                 player.addEffect(new EffectInstance(
                         ModEffects.GOOD_REST.get(),
-                        6000, // 5 минут
+                        3600,
                         0,
                         false, false
                 ));
