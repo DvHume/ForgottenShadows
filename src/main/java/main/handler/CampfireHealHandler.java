@@ -31,10 +31,6 @@ public class CampfireHealHandler {
         ServerPlayerEntity player = (ServerPlayerEntity) event.player;
         CompoundNBT nbt = player.getPersistentData();
 
-        if (player.hasEffect(ModEffects.GOOD_REST.get()) && player.tickCount % 20 == 0) {
-            player.getFoodData().addExhaustion(-0.4f);
-        }
-
         boolean nearCampfire = isNearCampfire(player, nbt);
 
         if (!nearCampfire) {
@@ -113,8 +109,9 @@ public class CampfireHealHandler {
         for (int x = -RADIUS; x <= RADIUS; x++) {
             for (int y = -SCAN_Y; y <= SCAN_Y; y++) {
                 for (int z = -RADIUS; z <= RADIUS; z++) {
-                    BlockState state = world.getBlockState(center);
-                    if (world.getBlockState(center.offset(x, y, z)).getBlock() == Blocks.CAMPFIRE && state.getValue(CampfireBlock.LIT)) {
+                    BlockPos check = center.offset(x, y, z);
+                    BlockState state = world.getBlockState(check);
+                    if (state.getBlock() == Blocks.CAMPFIRE && state.get(CampfireBlock.LIT)) {
                         return true;
                     }
                 }
