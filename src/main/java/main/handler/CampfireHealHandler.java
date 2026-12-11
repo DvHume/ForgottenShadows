@@ -111,7 +111,7 @@ public class CampfireHealHandler {
                 for (int z = -RADIUS; z <= RADIUS; z++) {
                     BlockPos check = center.offset(x, y, z);
                     BlockState state = world.getBlockState(check);
-                    if (state.getBlock() == Blocks.CAMPFIRE && state.get(CampfireBlock.LIT)) {
+                    if (state.getBlock() == Blocks.CAMPFIRE && state.getValue(CampfireBlock.LIT)) {
                         return true;
                     }
                 }
