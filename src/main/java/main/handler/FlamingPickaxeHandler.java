@@ -24,7 +24,7 @@ import java.util.Optional;
 public class FlamingPickaxeHandler {
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if ((event.getPlayer() != null)) return;
+        if (!(event.getPlayer() != null)) return;
         PlayerEntity player = event.getPlayer();
         ItemStack held = player.getMainHandItem();
 
