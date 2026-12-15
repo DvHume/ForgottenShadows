@@ -106,11 +106,7 @@ public class WorldGen {
                 9
         );
 
-        if (event.getCategory() != Biome.Category.NETHER &&
-        event.getCategory() != Biome.Category.THEEND &&
-        event.getCategory() != Biome.Category.DESERT &&
-        event.getCategory() != Biome.Category.ICY &&
-        event.getCategory() != Biome.Category.SWAMP) {
+        if (event.getName() != null && event.getName().getPath().equals("birch_forest")) {
 
             // There were some problems while writing this crap, so look at this terrible code
             event.getGeneration().addFeature(

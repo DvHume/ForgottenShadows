@@ -13,7 +13,7 @@ public abstract class GoodRestExhaustionMixin {
     private float goodrest$scaleExhaustion(float exhaustion) {
         PlayerEntity self = (PlayerEntity) (Object) this;
         if (self.hasEffect(ModEffects.GOOD_REST.get())) {
-            return exhaustion * 0.5f;
+            return exhaustion * 0.35f;
         }
         return exhaustion;
     }
