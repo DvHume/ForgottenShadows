@@ -7,6 +7,6 @@ import net.minecraft.item.Item;
 public class GreenBattery extends AbstractBatteryItem {
 
     public GreenBattery() {
-        super(new Item.Properties().tab(ModItemGroups.CONSUMABLES), 1500);
+        super(new Item.Properties().tab(ModItemGroups.CONSUMABLES), 1500, 1);
     }
 }

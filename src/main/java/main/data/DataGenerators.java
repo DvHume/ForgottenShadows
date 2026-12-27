@@ -15,7 +15,7 @@ public class DataGenerators {
         DataGenerator generator = event.getGenerator();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        generator.addProvider(new ModBlockStateProvider(generator, ForgottenShadows.MOD_ID, existingFileHelper));
+        //generator.addProvider(new ModBlockStateProvider(generator, ForgottenShadows.MOD_ID, existingFileHelper));
 
         generator.addProvider(new ModItemModelProvider(generator, ForgottenShadows.MOD_ID, existingFileHelper));
 

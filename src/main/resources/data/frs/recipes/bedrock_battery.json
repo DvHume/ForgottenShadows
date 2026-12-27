@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A A",
+    "ATS",
+    "ASS"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:bedrock"
+    },
+    "S": {
+      "item": "minecraft:gold_ingot"
+    },
+    "T": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "frs:bedrock_battery",
+    "count": 1
+  }
+}

@@ -19,6 +19,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         // ==== HERE ====
         generated(ModItems.GREEN_BATTERY);
+        generated(ModItems.BEDROCK_BATTERY);
 
     }
 
