@@ -1,4 +1,4 @@
-package main.data;
+/*package main.data;
 
 import main.init.ModBlocks;
 import net.minecraft.block.Block;
@@ -45,7 +45,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/" + block.getId().getPath() + "_top")
         );
         simpleBlock(block.get(), model);
-    }*/
+    }
 
     private void registerCross(RegistryObject<Block> block, String texture) {
         ModelFile model = models().cross(
@@ -68,4 +68,4 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // Для жидкостей обычно не нужна модель. Вроде
         // simpleBlock(block.get(), models().getBuilder("air"));
     }
-}
+}*/

@@ -1,16 +1,21 @@
 package main.init.abstractclass;
 
 import net.minecraft.client.util.ITooltipFlag;
+import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.particles.ParticleTypes;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
+import net.minecraft.world.server.ServerWorld;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -20,14 +25,20 @@ public abstract class AbstractBatteryItem extends Item {
 
     // Max battery capacity in FE
     private final int maxEnergy;
+    
+    // Сопротивление воде: 0 - нет сопротивленияб > 0 - есть
+    private final int waterResistance;
 
     //maxEnergy: Максимальное ко-во энергии, которое может хранить батарея
-    public AbstractBatteryItem(Properties properties, int maxEnergy) {
+    public AbstractBatteryItem(Properties properties, int maxEnergy, int waterResistance) {
         super(properties.stacksTo(1));
         this.maxEnergy = maxEnergy;
+        this.waterResistance = waterResistance;
     }
 
     public int getMaxEnergy() { return this.maxEnergy; }
+
+    public int getWaterResistance() { return this.waterResistance; }
 
     /* Получает текущий заряд батареи
      *
@@ -46,6 +57,53 @@ public abstract class AbstractBatteryItem extends Item {
     public void setEnergy(ItemStack stack, int energy) {
         CompoundNBT nbt = stack.getOrCreateTag();
         nbt.putInt("Energy", Math.max(0, Math.min(energy, this.maxEnergy)));
+    }
+
+    /* Вызывается один раз в момент, когда заряд батареи
+     * впервые достигает нуля, пока предмет лежит в воде
+     * Переопределяется в подклассах для эффектов(хотя, тут разве что будет только порча воды)
+     */
+    protected void onFullyDischarged(ItemStack stack, ItemEntity entity) {}
+
+    // Время полного разряда в воде, в секундах
+    protected float getWaterDischargeSeconds() {
+        return 15.0f;
+    }
+
+    @Override
+    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        if (entity.level.isClientSide()) return false;
+
+        if (this.waterResistance <= 0) return false;
+
+        if (!entity.isInWater()) return false;
+
+        if ((entity.level.getGameTime() + entity.getId()) % 20 != 0) return false;
+
+        int current = getEnergy(stack);
+        if (current <= 0) return false;
+
+        float fractionPerSecond = 1.0f / getWaterDischargeSeconds();
+        int damage = Math.max(1, Math.round(this.maxEnergy * fractionPerSecond));
+        int newEnergy = Math.max(0, current - damage);
+        setEnergy(stack, newEnergy);
+
+        entity.level.playSound(null,
+                entity.getX(), entity.getY(), entity.getZ(),
+                SoundEvents.LAVA_EXTINGUISH, SoundCategory.NEUTRAL, 0.6f, 1.0f);
+
+        if (entity.level instanceof ServerWorld) {
+            ServerWorld server = (ServerWorld) entity.level;
+            server.sendParticles(ParticleTypes.CLOUD,
+                    entity.getX(), entity.getY() + 0.2, entity.getZ(),
+                    5, 0.15, 0.15, 0.15, 0.02);
+        }
+
+        if (current > 0 && newEnergy == 0) {
+            onFullyDischarged(stack, entity);
+        }
+
+        return false;
     }
 
     // Полоска прочности как индикатор заряда

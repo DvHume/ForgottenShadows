@@ -181,25 +181,25 @@ public class ModItems {
     // ====== ОРУЖИЕ И ИНСТРУМЕНТЫ ======
     // ============================================================
     public static final RegistryObject<Item> DIVINE_SWORD = ITEMS.register("divine_sword",
-            () -> new DivineSword());
+            DivineSword::new);
 
     public static final RegistryObject<Item> FLAMING_SWORD = ITEMS.register("flaming_sword",
-            () -> new FlamingSword());
+            FlamingSword::new);
 
     public static final RegistryObject<Item> DARK_STEEL_SPEAR = ITEMS.register("dark_steel_spear",
-            () -> new DarkSteelSpear());
+            DarkSteelSpear::new);
 
     public static final RegistryObject<Item> FLAMING_PICKAXE = ITEMS.register("flaming_pickaxe",
-            () -> new FlamingPickaxe());
+            FlamingPickaxe::new);
 
     // ============================================================
     // ====== USE ======
     // ============================================================
     public static final RegistryObject<Item> HERBAL_BANDAGE = ITEMS.register("herbal_bandage",
-            () -> new HerbalBandage());
+            HerbalBandage::new);
 
     public static final RegistryObject<Item> HERBAL_SOLUTION = ITEMS.register("herbal_solution",
-            () -> new HerbalSolution());
+            HerbalSolution::new);
 
     public static final RegistryObject<Item> CLOTH = ITEMS.register("cloth",
             () -> new Item(new Item.Properties().tab(ModItemGroups.CONSUMABLES)));
@@ -208,13 +208,13 @@ public class ModItems {
             () -> new Item(new Item.Properties().tab(ModItemGroups.CONSUMABLES)));
 
     public static final RegistryObject<Item> MUG_BEER = ITEMS.register("mug_beer",
-            () -> new MugBeer());
+            MugBeer::new);
 
     public static final RegistryObject<Item> GLASS_MUG_EMPTY = ITEMS.register("glass_mug_empty",
             () -> new Item(new Item.Properties().tab(ModItemGroups.CONSUMABLES)));
 
     public static final RegistryObject<Item> WINE = ITEMS.register("wine",
-            () -> new Wine());
+            Wine::new);
 
     public static final RegistryObject<Item> EMPTY_WINE_BOTTLE = ITEMS.register("empty_wine_bottle",
             () -> new Item(new Item.Properties().tab(ModItemGroups.CONSUMABLES)));
@@ -241,28 +241,31 @@ public class ModItems {
     // ====== БАТАРЕЙКИ ======
     // ============================================================
     public static final RegistryObject<Item> REDSTONE_BATTERY = ITEMS.register("redstone_battery",
-            () -> new RedstoneBatteryItem());
+            RedstoneBatteryItem::new);
 
     public static final RegistryObject<Item> LARGE_BATTERY = ITEMS.register("large_battery",
-            () -> new LargeBatteryItem());
+            LargeBatteryItem::new);
 
     public static final RegistryObject<Item> SUPER_BATTERY = ITEMS.register("super_battery",
-            () -> new SuperBatteryItem());
+            SuperBatteryItem::new);
 
     public static final RegistryObject<Item> IRON_NICKEL_BATTERY = ITEMS.register("iron_nickel_battery",
-            () -> new IronNickelBattery());
+            IronNickelBattery::new);
 
     public static final RegistryObject<Item> GREEN_BATTERY = ITEMS.register("green_battery",
-            () -> new GreenBattery());
+            GreenBattery::new);
+
+    public static final RegistryObject<Item> BEDROCK_BATTERY = ITEMS.register("bedrock_battery",
+            BedrockBattery::new);
 
     // ============================================================
     // ====== ОСОБЫЕ ПРЕДМЕТЫ ======
     // ============================================================
     public static final RegistryObject<Item> ROTTEN_EGG = ITEMS.register("rotten_egg",
-            () -> new RottenEgg());
+            RottenEgg::new);
 
     public static final RegistryObject<Item> ANCIENT_RESIN = ITEMS.register("ancient_resin",
-            () -> new AncientResin());
+            AncientResin::new);
 
     public static final RegistryObject<Item> LEAFY_STEM = ITEMS.register("leafy_stem",
             () -> new Item(new Item.Properties().tab(ItemGroup.TAB_MISC)));
@@ -275,5 +278,5 @@ public class ModItems {
                     new Item.Properties().tab(ItemGroup.TAB_MISC).stacksTo(1).craftRemainder(Items.BUCKET)));
 
     public static final RegistryObject<Item> LEAD_CONTAINER = ITEMS.register("lead_container",
-            () -> new LeadContainerItem());
+            LeadContainerItem::new);
 }
