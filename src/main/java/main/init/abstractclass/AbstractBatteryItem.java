@@ -26,7 +26,7 @@ public abstract class AbstractBatteryItem extends Item {
     // Max battery capacity in FE
     private final int maxEnergy;
     
-    // Сопротивление воде: 0 - нет сопротивленияб > 0 - есть
+    // Сопротивление воде: 0 - нет сопротивления, > 0 - есть
     private final int waterResistance;
 
     //maxEnergy: Максимальное ко-во энергии, которое может хранить батарея
@@ -95,7 +95,7 @@ public abstract class AbstractBatteryItem extends Item {
         if (entity.level instanceof ServerWorld) {
             ServerWorld server = (ServerWorld) entity.level;
             server.sendParticles(ParticleTypes.CLOUD,
-                    entity.getX(), entity.getY() + 0.2, entity.getZ(),
+                    entity.getX(), entity.getY() + 0.3, entity.getZ(),
                     5, 0.15, 0.15, 0.15, 0.02);
         }
 
